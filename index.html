@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>洋上風力発電所 徹底解説</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 900px;
+            margin: 20px auto;
+            /* ティッカーとハンバーガーメニューの高さに合わせてpadding-topを調整 */
+            padding: 120px 20px 20px; /* 上部に余裕を持たせる */
+            background-color: #f4f4f4;
+        }
+        h1 {
+            color: #2c3e50;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 10px;
+            margin-bottom: 30px;
+            margin-top: 0; /* bodyのpadding-topで調整するため、h1のtopマージンをリセット */
+        }
+        h2 {
+            color: #2c3e50;
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+        details {
+            background-color: #fff;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        summary {
+            font-weight: bold;
+            padding: 15px 20px;
+            cursor: pointer;
+            outline: none;
+            list-style: none;
+            display: block;
+            position: relative;
+            font-size: 1.1em;
+            color: #34495e;
+        }
+        summary::-webkit-details-marker {
+            display: none;
+        }
+        summary::after {
+            content: '+';
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.5em;
+            color: #3498db;
+            transition: transform 0.2s;
+        }
+        details[open] summary::after {
+            content: '-';
+            transform: translateY(-50%) rotate(0deg);
+        }
+        .content {
+            padding: 10px 20px 20px;
+            border-top: 1px solid #eee;
+        }
+        .content h3 {
+            color: #34495e;
+            margin-top: 15px;
+            margin-bottom: 10px;
+            font-size: 1em;
+        }
+        .content ul {
+            list-style-type: disc;
+            margin-left: 20px;
+            padding: 0;
+        }
+        .content ol {
+            list-style-type: decimal;
+            margin-left: 20px;
+            padding: 0;
+        }
+        .content li {
+            margin-bottom: 8px;
+        }
+        .code-block-container {
+            position: relative;
+            margin-top: 10px;
+            margin-bottom: 10px;
+        }
+        pre {
+            background-color: #eee;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            padding-right: 50px;
+        }
+        code {
+            font-family: 'Consolas', 'Monaco', monospace;
+            background-color: #e9e9e9;
+            padding: 2px 4px;
+            border-radius: 3px;
+        }
+        .copy-button {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 3px;
+            cursor: pointer;
+            font-size: 0.8em;
+            opacity: 0.8;
+            transition: opacity 0.2s;
+        }
+        .copy-button:hover {
+            opacity: 1;
+        }
+        .copy-button:active {
+            background-color: #2980b9;
+        }
+        .term-popup {
+            cursor: help;
+            border-bottom: 1px dotted #007bff;
+        }
+        .popup-window {
+            display: none;
+            position: fixed;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            background-color: white;
+            border: 1px solid #ccc;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            padding: 20px;
+            border-radius: 8px;
+            z-index: 1000;
+            max-width: 400px;
+            font-size: 0.9em;
+            line-height: 1.5;
+        }
+        .popup-window h4 {
+            margin-top: 0;
+            color: #34495e;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 5px;
+            margin-bottom: 10px;
+        }
+        .popup-window .close-button {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: none;
+            border: none;
+            font-size: 1.2em;
+            cursor: pointer;
+            color: #888;
+        }
+        .overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 999;
+        }
+        .note {
+            background-color: #e8f5e9;
+            border-left: 5px solid #4CAF50;
+            padding: 10px 15px;
+            margin-top: 15px;
+            margin-bottom: 15px;
+            border-radius: 4px;
+            font-size: 0.95em;
+        }
+        .warning {
+            background-color: #fff3e0;
+            border-left: 5px solid #ff9800;
+            padding: 10px 15px;
+            margin-top: 15px;
+            margin-bottom: 15px;
+            border-radius: 4px;
+            font-size: 0.95em;
+        }
+        .math-block {
+            background-color: #f9f9f9;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            text-align: center;
+            margin: 20px 0;
+            overflow-x: auto;
+        }
+        /* ティッカー用スタイル */
+        .ticker-container {
+            width: 100%;
+            overflow: hidden;
+            background-color: #e0f2f7;
+            padding: 10px 20px; /* 左右のpaddingをbodyと合わせる */
+            border-radius: 5px;
+            box-shadow: inset 0 0 5px rgba(0,0,0,0.1);
+
+            position: fixed; /* 画面上部に固定 */
+            top: 0; /* 画面上端に配置 */
+            left: 50%; /* 中央に配置 */
+            transform: translateX(-50%); /* 中央寄せの調整 */
+            max-width: 900px; /* bodyのmax-widthに合わせる */
+            z-index: 990; /* 他の要素より手前に */
+            box-sizing: border-box; /* paddingを含めて幅を計算 */
+            display: flex; /* ボタンとティッカーラップを横並びにするため */
+            align-items: center; /* 垂直方向中央寄せ */
+            height: 60px; /* 高さを固定 */
+        }
+        .ticker-wrap {
+            flex-grow: 1; /* 残りのスペースを埋める */
+            display: inline-block;
+            white-space: nowrap;
+            padding-left: 100%;
+            animation: ticker 100s linear infinite;
+        }
+        .ticker-item {
+            display: inline-block;
+            margin-right: 30px;
+            font-size: 0.95em;
+            color: #2c3e50;
+        }
+
+        @keyframes ticker {
+            0% { transform: translate3d(0, 0, 0); }
+            100% { transform: translate3d(-100%, 0, 0); }
+        }
+
+        /* ハンバーガーメニューとサイドナビゲーション */
+        .sidenav {
+            height: 100%;
+            width: 0;
+            position: fixed;
+            z-index: 1000;
+            top: 0;
+            left: 0; /* 左からスライドイン */
+            background-color: #111;
+            overflow-x: hidden;
+            transition: 0.5s;
+            padding-top: 60px;
+            box-shadow: 2px 0 5px rgba(0,0,0,0.3); /* box-shadowの向きを調整 */
+        }
+
+        .sidenav a {
+            padding: 8px 8px 8px 32px;
+            text-decoration: none;
+            font-size: 20px;
+            color: #818181;
+            display: block;
+            transition: 0.3s;
+        }
+
+        .sidenav a:hover {
+            color: #f1f1f1;
+        }
+
+        .sidenav .closebtn {
+            position: absolute;
+            top: 0;
+            right: 25px;
+            font-size: 36px;
+            margin-left: 50px;
+        }
+
+        @media screen and (max-height: 450px) {
+            .sidenav {padding-top: 15px;}
+            .sidenav a {font-size: 18px;}
+        }
+    </style>
+</head>
+<body>
+    <div id="tickerContainer" class="ticker-container">
+        <div id="tickerWrap" class="ticker-wrap">
+        </div>
+    </div>
+
+    <div id="mySidenav" class="sidenav">
+        <a href="javascript:void(0)" class="closebtn" onclick="closeNav()">&times;</a>
+        <a href="#section-intro">洋上風力とは？</a>
+        <a href="#section-mechanism">風力発電の仕組み</a>
+        <a href="#section-materials">風力発電機の素材</a>
+        <a href="#section-material-details">素材の解説</a>
+        <a href="#section-history-origin">風力発電の歴史的起源</a>
+        <a href="#section-blade-history">ブレードの歴史</a>
+        <a href="#section-three-blades">3枚羽根の仕組みと理論</a>
+        <a href="#section-math">風力発電に使われる数学</a>
+        <a href="#section-types">洋上風力発電の種類</a>
+        <a href="#section-history">洋上風力発電の歴史</a>
+        <a href="#section-benefits">メリットとデメリット</a>
+        <a href="#section-challenges">日本の課題と展望</a>
+        <a href="#section-muroran">室蘭市と洋上風力</a>
+        <a href="#section-mitsubishi">三菱と風力発電</a>
+        <a href="#section-pdf-summary">日本における洋上風力発電への懸念</a>
+        <a href="#section-hydrogen">洋上風力と水素エネルギー</a>
+        <a href="#section-faq">よくある質問（FAQ）</a>
+    </div>
+
+    <h1>洋上風力発電所 徹底解説</h1>
+
+    <p>洋上風力発電は、再生可能エネルギーの主力として世界中で注目されています。陸上とは異なる海という環境を利用することで、安定した大量の電力を生み出すことが期待されています。</p>
+
+    <h2 id="section-intro">洋上風力とは？</h2>
+    <details>
+        <summary>洋上風力発電とは？</summary>
+        <div class="content">
+            <p><strong>洋上風力発電</strong>は、海の上に巨大な風力発電機を設置し、風の力で発電するシステムです。陸上よりも風が安定して強く吹くため、高い発電効率を誇ります。発電された電力は、海底ケーブルを通して陸上の送電網へと送られます。</p>
+            <ul>
+                <li><strong>高効率:</strong> 陸上よりも安定した風況を利用できるため、発電量が安定し、高い<span class="term-popup" data-term="CapacityFactor">設備利用率</span>が期待できます。</li>
+                <li><strong>大規模化:</strong> 広大な海域を利用できるため、メガワット級の大型風車を多数設置することが可能で、大規模な電力供給源となり得ます。</li>
+                <li><strong>騒音・景観問題の緩和:</strong> 人口密集地から離れた場所に設置するため、騒音や景観への影響が陸上風力発電に比べて少ないとされています。</li>
+            </ul>
+        </div>
+    </details>
+
+    <h2 id="section-mechanism">風力発電の仕組み</h2>
+    <details>
+        <summary>風力発電はどのようにして電気を作る？</summary>
+        <div class="content">
+            <p>風力発電は、風のエネルギーを電気エネルギーに変換する仕組みです。主なプロセスは以下の通りです。</p>
+            <ol>
+                <li>風が羽根（ブレード）を回します。</li>
+                <li>ブレードの回転が、ナセル内部にある**増速機**を通して加速されます。</li>
+                <li>増速された回転エネルギーが**発電機**に伝えられ、電気が生み出されます。</li>
+                <li>発電された電気は、変圧器で電圧が調整された後、送電線を通して送られます。</li>
+            </ol>
+            
+            <h3>増速機（ギアボックス）の役割</h3>
+            <p>
+                風車の羽根（ブレード）は、風の力を効率よく受けるためにゆっくりと回転します（毎分10〜20回転程度）。しかし、発電機が効率よく発電するためには、これよりもはるかに速い回転数（毎分1,000〜2,000回転）が必要です。この回転数のギャップを埋めるのが、増速機です。
+            </p>
+            <ul>
+                <li><strong>回転数の増幅:</strong> 複数の歯車を組み合わせることで、ブレードのゆっくりとした回転を、発電機が求める高速回転へと増幅します。</li>
+                <li><strong>発電効率の向上:</strong> 発電機を適切な回転数で稼働させることで、風力発電機全体の効率と発電量を最大化します。</li>
+                <li><strong>小型化:</strong> 発電機を高回転で動かせるため、発電機そのものを小型化・軽量化することが可能になります。</li>
+            </ul>
+
+            <h3>増速機の歴史と進化</h3>
+            <p>
+                増速機は、風力発電の黎明期からその効率を支える重要なコンポーネントでした。初期の風車では、シンプルな**平歯車**を使った増速機が使われていましたが、大型化に伴い課題が顕在化しました。
+            </p>
+            <ul>
+                <li>
+                    <strong>平歯車（Spur Gear）:</strong>
+                    最も基本的な歯車で、平行な軸間で力を伝達します。初期の風車に用いられましたが、大型化に伴い大きなトルクに耐えきれず、故障しやすくなるという課題がありました。
+                </li>
+                <li>
+                    <strong>遊星歯車（Planetary Gear）:</strong>
+                    現代の大型風力発電機の増速機に主流で使われている歯車です。太陽の周りを惑星が回るように、中心の**太陽歯車（Sun Gear）**の周りを複数の**遊星歯車（Planet Gear）**が公転する構造をしています。この構造は、力を複数の歯車に分散させるため、耐久性が非常に高く、より大きなトルクに耐えることができます。
+                </li>
+            </ul>
+            <p>
+                増速機は風車の主要な故障原因の一つでもあるため、メンテナンスを容易にするための設計や、増速機を使わない**ダイレクトドライブ方式**（直接駆動方式）も研究開発されています。
+            </p>
+            
+            <p>風車の主な構成要素は以下の通りです。</p>
+            <ul>
+                <li><strong>ブレード:</strong> 風の力を受けて回転する羽根。飛行機の翼に似た形状で、効率よく風を捉えます。</li>
+                <li><strong>ナセル:</strong> 風車の回転軸や増速機、発電機など、重要な機器が収められている箱型の部分です。</li>
+                <li><strong>タワー:</strong> ナセルとブレードを支える巨大な柱です。地上から高くなるほど風が強くなるため、より高いタワーが使われます。</li>
+                <li><strong>基礎:</strong> 風車全体を安定して支える土台です。洋上風力では、海底に固定する**着床式**と、海に浮かべる**浮体式**があります。</li>
+            </ul>
+            <div style="text-align: center; margin: 20px 0;">
+                <img src="https://i.imgur.com/example_wind_turbine_diagram.png" alt="風力発電の仕組みの図" style="max-width: 100%; height: auto; border: 1px solid #ccc; border-radius: 8px;">
+            </div>
+            <p class="note">
+                風力発電機は、風速が秒速3〜25メートル程度の範囲で最も効率よく発電できるように設計されています。風が弱すぎると回転せず、強すぎると安全のために停止する仕組みになっています。
+            </p>
+        </div>
+    </details>
+
+    <h2 id="section-materials">風力発電機の素材</h2>
+    <details>
+        <summary>風力発電機に使われる素材は何？</summary>
+        <div class="content">
+            <p>風力発電機は、それぞれの部品の役割に応じて、様々な素材が使い分けられています。</p>
+            <ul>
+                <li>
+                    <strong>ブレード（羽根）:</strong>
+                    軽量かつ高強度で、風の力を効率よく受け止める必要があります。そのため、主に<strong>複合材料</strong>（グラスファイバーやカーボンファイバー強化プラスチック）が使用されています。
+                </li>
+                <li>
+                    <strong>タワー:</strong>
+                    巨大なナセルとブレードを支え、強風や振動に耐える必要があります。そのため、主に<strong>鋼鉄</strong>が使用されます。陸上では、コンクリート製のタワーも使われることがあります。
+                </li>
+                <li>
+                    <strong>ナセル（本体）:</strong>
+                    内部には、増速機や発電機などの機器が収められており、外部の気候変動や塩害から機器を保護する必要があります。素材は<strong>グラスファイバー強化プラスチック（FRP）</strong>や鋼板が使われます。
+                </li>
+                <li>
+                    <strong>増速機・発電機:</strong>
+                    ギアや軸、ハウジングには、強度と耐久性に優れた**特殊な鋼鉄**が使用されます。発電機には銅や磁石（ネオジム磁石など）が不可欠です。
+                </li>
+                <li>
+                    <strong>基礎:</strong>
+                    風車全体を海底や地面に固定するため、非常に高い強度が求められます。着床式では、<strong>コンクリート</strong>や<strong>鋼鉄</strong>製のモノパイル、ジャケット基礎などが使われます。浮体式では、<strong>鋼鉄</strong>や<strong>コンクリート</strong>製の浮体構造物が使用されます。
+                </li>
+            </ul>
+        </div>
+    </details>
+
+    <h2 id="section-material-details">材料の解説</h2>
+    <details>
+        <summary>ブレードに使われる素材についてもっと詳しく</summary>
+        <div class="content">
+            <p>風力発電機のブレード（羽根）には、その軽さと強度の両立が不可欠です。この相反する特性を実現するため、主に複合材料である**FRP（繊維強化プラスチック）**が使われます。中でも、ガラス繊維と炭素繊維が主要な強化材となります。</p>
+
+            <h3>ガラス繊維（グラスファイバー）</h3>
+            <ul>
+                <li>
+                    <strong>特徴:</strong>
+                    ガラスを溶融し、繊維状にしたものです。安価で加工が容易でありながら、優れた引張強度と弾性を持っています。
+                </li>
+                <li>
+                    <strong>ブレードへの応用:</strong>
+                    樹脂と組み合わせて**GFRP（ガラス繊維強化プラスチック）**として使用されます。軽量で、風の力をしっかりと受け止める剛性を持ち、コスト効率が良いことから、現在、最も多くの風車ブレードに採用されています。
+                </li>
+                <li>
+                    <strong>課題:</strong>
+                    ブレードが大型化するにつれて、重さや剛性の面で限界が見え始めています。特に100mを超えるような超大型ブレードでは、たわみやすさなどが課題となります。
+                </li>
+            </ul>
+
+            <h3>炭素繊維（カーボンファイバー）</h3>
+            <ul>
+                <li>
+                    <strong>特徴:</strong>
+                    有機繊維を高温で炭化させた繊維です。鋼鉄よりもはるかに軽く、引張強度は鋼鉄の10倍以上とも言われるほどの驚異的な強度を持ちます。
+                </li>
+                <li>
+                    <strong>ブレードへの応用:</strong>
+                    樹脂と組み合わせて**CFRP（炭素繊維強化プラスチック）**として使用されます。ガラス繊維よりも高い剛性と軽さを実現できるため、風車のブレードをより長く、より効率的に設計することが可能になります。
+                </li>
+                <li>
+                    <strong>課題:</strong>
+                    製造コストがガラス繊維に比べて非常に高いため、まだ全てのブレードに全面採用されているわけではありません。しかし、ブレードの大型化が加速するにつれて、コストが高くてもCFRPの採用が不可欠になりつつあります。
+                </li>
+            </ul>
+            <p class="note">
+                最近では、コストと性能のバランスを取るため、ブレードの基部など特に強度が求められる部分にのみ炭素繊維を使用し、それ以外の部分にはガラス繊維を使用するといった、ハイブリッドな設計も一般的になっています。
+            </p>
+        </div>
+    </details>
+
+    <h2 id="section-history-origin">風力発電の歴史的起源</h2>
+    <details>
+        <summary>風力はいつから利用されてきた？</summary>
+        <div class="content">
+            <p>風の力（風力）は、人類の歴史の中で最も古くから利用されてきた自然エネルギーの一つです。風を「電気」に変える技術は近代に入ってからですが、その起源は古代に遡ります。</p>
+
+            <h3>古代・中世：動力を得るための利用</h3>
+            <ul>
+                <li>
+                    <strong>紀元前：帆船（船舶の動力）</strong><br>
+                    紀元前数千年頃から、人類は帆船によって風を移動の動力として利用してきました。
+                </li>
+                <li>
+                    <strong>7世紀：風車（水汲み・穀物粉砕）</strong><br>
+                    ペルシャ（現在のイラン）の地域で、風車が水汲みや灌漑、穀物の粉砕といった**機械的な動力**として利用され始めました。これが現代の風力発電機の原型とも言えます。
+                </li>
+                <li>
+                    <strong>中世ヨーロッパ：オランダ風車</strong><br>
+                    12世紀頃、ヨーロッパ、特にオランダで風車が発達しました。干拓地の水を排水するポンプや製粉に利用され、地域経済を支える重要な動力源となりました。
+                </li>
+            </ul>
+            
+            <h3>近代：電気エネルギーへの変換</h3>
+            <ul>
+                <li>
+                    <strong>1888年：世界初の風力発電機</strong><br>
+                    アメリカの科学者**チャールズ・F・ブラッシュ**が、世界初の実用的な風力発電機をオハイオ州に建設しました。ブレードは144枚の木製で、高さ18m、出力は12kWというもので、自宅の照明やバッテリー充電に使用されました。
+                </li>
+                <li>
+                    <strong>20世紀初頭：農場用小型発電機</strong><br>
+                    電気が普及していない農村地域などで、小型の風力発電機がバッテリー充電用として広く利用されました。
+                </li>
+            </ul>
+
+            <h3>現代：再生可能エネルギーとしての再評価</h3>
+            <ul>
+                <li>
+                    <strong>1970年代：オイルショック</strong><br>
+                    2度のオイルショックを機に、化石燃料への依存リスクが意識され、風力発電が**大規模な電力供給源**として世界的に見直されることになりました。デンマークなどが国策として風力発電技術の開発を主導し、現代の風力発電機につながる技術革新が加速しました。
+                </li>
+            </ul>
+            <p class="note">
+                風力発電の歴史は、動力源としての利用（風車）から、電気エネルギーへの変換、そして現代の主要な再生可能エネルギーへの進化という道のりを辿っています。
+            </p>
+        </div>
+    </details>
+
+    <h2 id="section-blade-history">風力発電ブレードの歴史</h2>
+    <details>
+        <summary>ブレードはどのように進化してきたか？</summary>
+        <div class="content">
+            <p>風車のブレードは、時代とともに素材と形状が大きく進化し、風力発電の効率向上を牽引してきました。</p>
+            <h3>初期のブレード（19世紀末～20世紀半ば）</h3>
+            <ul>
+                <li>
+                    <strong>素材: 木材、布、鋼鉄</strong><br>
+                    初期の風力発電機は、農場などで水汲みや穀物粉砕に使われており、ブレードも身近な素材である木材や布で作られていました。その後、より高い強度と耐久性を求めて鋼鉄製のブレードが登場しましたが、その重さが効率を大きく妨げる課題がありました。
+                </li>
+                <li>
+                    <strong>形状: 格子状、複数枚の羽根</strong><br>
+                    風車の効率に関する理論がまだ確立されていなかったため、多くの羽根を持つ格子状のブレードが一般的でした。これは風を「受ける」ことを主眼とした設計でした。
+                </li>
+            </ul>
+
+            <h3>複合材料の時代（1970年代～）</h3>
+            <ul>
+                <li>
+                    <strong>素材: ガラス繊維強化プラスチック（GFRP）</strong><br>
+                    1970年代のオイルショックを機に、風力発電が本格的なエネルギー源として見直されます。この頃から、航空機産業で発展した複合材料の技術が風車ブレードに応用されるようになりました。ガラス繊維をプラスチックで固めたGFRPは、軽量で強靭、そして加工が容易なため、ブレードの主材料として瞬く間に普及しました。
+                </li>
+                <li>
+                    <strong>形状: 空力学に基づいた3枚羽根</strong><br>
+                    飛行機の翼と同じ「揚力」を利用して回転する、現代の主流である空力学的なブレードが開発されました。風を「受ける」のではなく「流す」ことで、より少ない羽根（3枚）で高効率を実現する設計に変わりました。
+                </li>
+            </ul>
+
+            <h3>現代のブレードと未来（2000年代～）</h3>
+            <ul>
+                <li>
+                    <strong>素材: 炭素繊維強化プラスチック（CFRP）の採用</strong><br>
+                    風力発電機の大型化に伴い、ブレードも巨大化しました。GFRPのブレードでは、重さや剛性の問題が顕在化したため、より軽量で強靭な炭素繊維を一部に用いるハイブリッドなブレードが主流となりました。これにより、100メートルを超えるような超大型ブレードの製造が可能になりました。
+                </li>
+                <li>
+                    <strong>形状: 長寿命化とリサイクル</strong><br>
+                    素材の改良だけでなく、雷保護システムや先端の形状最適化など、耐久性と効率を高める技術が進化しています。また、寿命を迎えたブレードをどのようにリサイクルするかという課題にも、活発な研究が進められています。
+                </li>
+            </ul>
+        </div>
+    </details>
+
+    <h2 id="section-three-blades">3枚羽根の仕組みと理論</h2>
+    <details>
+        <summary>なぜ風車は3枚羽根が主流なの？</summary>
+        <div class="content">
+            <p>
+                現代の風力発電機がほとんど**3枚羽根**を採用しているのには、空力学的、構造的、そして経済的な理由があります。ブレードは単に風を「受ける」だけでなく、飛行機の翼と同じように**「揚力」**を利用して回転する設計になっているからです。
+            </p>
+            <h3>揚力と抗力</h3>
+            <p>
+                ブレードが回転する力は、風のエネルギーを**揚力**として捉えることで生まれます。
+            </p>
+            <ul>
+                <li>
+                    <strong>揚力（Lift）:</strong><br>
+                    ブレードは片面が膨らんだ翼のような形をしています。風がブレードに当たると、膨らんだ側と平らな側で流れる風の速度に差が生まれ、気圧が低い膨らんだ側に引き上げられる力が働きます。この揚力によって、ブレードは風上に向かって回転しようとします。
+                </li>
+                <li>
+                    <strong>抗力（Drag）:</strong><br>
+                    ブレードが風の流れに逆らって進むことで生じる空気抵抗です。回転を妨げる力となります。
+                </li>
+            </ul>
+            <p class="note">
+                風力発電のブレードは、この**揚力と抗力のバランスを最適化**することで、最大の回転エネルギーを得られるように設計されています。
+            </p>
+
+            <h3>3枚羽根が最も優れている理由</h3>
+            <ul>
+                <li>
+                    <strong>効率と安定性の両立:</strong><br>
+                    2枚羽根は軽量で高速回転が可能ですが、回転時のバランスが不安定になりやすく、大きな振動や騒音が発生しやすいという欠点があります。一方、4枚以上の羽根は重くなり、製造コストも上昇するため、効率が低下します。3枚羽根は、この**効率・安定性・コストのバランスが最も優れている**とされています。
+                </li>
+                <li>
+                    <strong>構造的安定性:</strong>
+                    3枚のブレードが120度の等間隔で配置されているため、風の向きや強さが変化しても、ブレード全体にかかる負荷が均等に分散されます。これにより、風車全体の構造が安定し、タワーやナセルへの負担が軽減されます。これは、特に大型の風車において非常に重要です。
+                </li>
+            </ul>
+        </div>
+    </details>
+
+    <h2 id="section-math">風力発電に使われる数学</h2>
+    <details>
+        <summary>風力発電の出力はどう計算する？</summary>
+        <div class="content">
+            <p>
+                風力発電の出力（電気を生み出す力）は、いくつかの物理量と数学的な関係によって決まります。最も重要なのは、風のエネルギーを計算する**パワーの公式**と、そのエネルギーをどれだけ効率よく電気に変えられるかという**ベッツの法則**です。
+            </p>
+            
+            <h4>風のパワーの公式</h4>
+            <p>
+                風が持つ運動エネルギーは、以下の式で表されます。これが風力発電の出力の基本的な考え方です。
+            </p>
+            <div class="math-block">
+                $$P = \frac{1}{2} \rho A v^3$$
+            </div>
+            <ul>
+                <li>
+                    <strong>$P$ (Power)</strong>: 風から取り出せるエネルギー（単位：ワット [W]）。
+                </li>
+                <li>
+                    <strong>$\rho$ (Rho)</strong>: 空気密度（単位：キログラム毎立方メートル [kg/m³]）。気温や湿度によってわずかに変動します。
+                </li>
+                <li>
+                    <strong>$A$ (Area)</strong>: ブレードが風を受ける面積、つまりブレードが描く円の面積（単位：平方メートル [m²]）。
+                </li>
+                <li>
+                    <strong>$v$ (Velocity)</strong>: 風速（単位：メートル毎秒 [m/s]）。
+                </li>
+            </ul>
+            <p class="warning">
+                この公式で最も重要なのは、出力（$P$）が**風速（$v$）の3乗に比例**することです。風速が2倍になると、出力は $2^3 = 8$ 倍になります。このため、風速が安定して強い洋上が、陸上よりも発電効率が飛躍的に高くなる理由なのです。
+            </p>
+            
+            ---
+            
+            <h4>ベッツの法則（Betz's Law）</h4>
+            <p>
+                ドイツの物理学者アルベルト・ベッツが提唱した、風力発電の効率に関する理論です。
+            </p>
+            <div class="note">
+                **なぜ、風のエネルギーをすべて取り出せないのか？**
+                <p>
+                    風車が風の持つエネルギーを100%取り出そうとすると、風車を通過した後の風の速度がゼロになってしまいます。これは物理的に不可能です。もし風車が風を完全に止めてしまうと、**「空気の壁」**ができてしまい、後続の風が風車に向かって流れ込むことができなくなります。つまり、風車の回転を維持するために必要な風の流れが途絶えてしまうのです。
+                </p>
+                <p>
+                    この現象は、川の流れに設置された水車を想像すると分かりやすいです。水車が水のエネルギーをすべて奪って水を完全に止めてしまえば、後ろに水が流れなくなり、水車も回らなくなります。風車も同様で、風のエネルギーを利用しつつも、風の流れを維持するために、ある程度の速度で風を通過させる必要があるのです。
+                </p>
+            </div>
+            <ul>
+                <li>
+                    <strong>理論:</strong> 風車が風から取り出せるエネルギーの最大効率は、理論上**59.3%**が限界です。
+                </li>
+                <li>
+                    <strong>結論:</strong> 実際の風力発電機では、ブレードの形状や摩擦、発電機の効率ロスなどがあるため、この**ベッツの限界**を超えることはありません。現在の最新の風車の実用効率は、通常35〜45%程度とされています。
+                </li>
+            </ul>
+        </div>
+    </details>
+
+    <h2 id="section-types">洋上風力発電の種類</h2>
+    <details>
+        <summary>着床式と浮体式</summary>
+        <div class="content">
+            <p>洋上風力発電は、風車の設置方法によって主に2つのタイプに分類されます。</p>
+            <ul>
+                <li><strong>着床式 (Fixed-bottom)</strong>
+                    <ul>
+                        <li><strong>仕組み:</strong> 海底に基礎を直接固定して風車を設置する方式です。現在、世界で最も普及しているタイプです。</li>
+                        <li><strong>適応水深:</strong> 比較的<span class="term-popup" data-term="ShallowWater">浅い海域</span>（水深50m程度まで）に適しています。</li>
+                        <li><strong>メリット:</strong> 建設技術が確立されており、コストも比較的安価です。</li>
+                        <li><strong>デメリット:</strong> 設置できる場所が水深の浅い海域に限定されます。</li>
+                    </ul>
+                </li>
+                <li><strong>浮体式 (Floating)</strong>
+                    <ul>
+                        <li><strong>仕組み:</strong> 海面に浮かべた<span class="term-popup" data-term="FloatingPlatform">浮体構造物</span>の上に風車を設置し、海底にアンカーで係留する方式です。</li>
+                        <li><strong>適応水深:</strong> <span class="term-popup" data-term="DeepWater">水深が深い海域</span>（50m超）でも設置が可能です。</li>
+                        <li><strong>メリット:</strong> 陸地から離れた沖合に設置できるため、より強い風を利用できます。日本のように遠浅の海が少ない国に適しています。</li>
+                        <li><strong>デメリット:</strong> 着床式に比べて技術開発やコスト削減が今後の課題です。建設・維持費用が高額になります。</li>
+                    </ul>
+                </li>
+            </ul>
+            <p class="note">
+                日本は国土の約7割が深海域であるため、着床式では設置場所が限られます。このため、<strong>浮体式洋上風力発電</strong>が今後の再生可能エネルギーの「切り札」として特に注目されています。
+            </p>
+        </div>
+    </details>
+
+    <h2 id="section-history">洋上風力発電の歴史</h2>
+    <details>
+        <summary>洋上風力発電の歴史的経緯と進化</summary>
+        <div class="content">
+            <p>洋上風力発電は、陸上風力発電に遅れて実用化が進んだ技術です。その歴史は、デンマークから始まり、技術革新を重ねて世界に広がりました。</p>
+            <h3>世界初の洋上風力発電所 (1991年)</h3>
+            <ul>
+                <li>
+                    洋上風力発電が商用化されたのは、**1991年**にデンマークの**ヴィンデビー (Vindeby)** に建設されたのが世界初とされています。
+                </li>
+                <li>
+                    この発電所は、出力0.45MWの小型風車をわずか11基設置した小規模なものでしたが、後の技術発展の礎となりました。
+                </li>
+            </ul>
+            <h3>技術の進化と大規模化 (2000年代～)</h3>
+            <ul>
+                <li>
+                    2000年代に入ると、欧州を中心に洋上風力発電所の建設が本格化。ドイツ、イギリス、オランダなどが次々と大規模プロジェクトを進め、技術開発を牽引しました。
+                </li>
+                <li>
+                    風車のサイズは飛躍的に巨大化し、1基あたりの出力が数MWから10MWを超えるものが登場。これにより、発電コストが大幅に低下しました。
+                </li>
+            </ul>
+            <h3>浮体式洋上風力の登場 (2010年代～)</h3>
+            <ul>
+                <li>
+                    水深の浅い海域に限定される着床式の課題を克服するため、**浮体式洋上風力発電**の技術開発が本格化。2010年代半ばから、実証機が各地で設置され始めました。
+                </li>
+                <li>
+                    日本のように国土が深海に囲まれている国では、この浮体式技術が特に重要視され、世界をリードする技術として期待されています。
+                </li>
+            </ul>
+        </div>
+    </details>
+
+    <h2 id="section-benefits">メリットとデメリット</h2>
+    <details>
+        <summary>洋上風力発電のメリットとデメリット</summary>
+        <div class="content">
+            <p>洋上風力発電には、多くのメリットがある一方で、無視できないデメリットも存在します。</p>
+            <h3>メリット</h3>
+            <ul>
+                <li><strong>安定した発電量:</strong> 陸上よりも風が安定しており、風速が強いため、高い<span class="term-popup" data-term="CapacityFactor">設備利用率</span>を実現できます。</li>
+                <li><strong>広大な設置スペース:</strong> 陸上の限られた土地資源を消費せず、大規模な発電所を建設できます。</li>
+                <li><strong>社会受容性の向上:</strong> 陸地から離れているため、住民への騒音や景観への影響が少なく、合意形成が比較的容易です。</li>
+                <li><strong>雇用創出と地域活性化:</strong> 建設、メンテナンス、資材製造などの関連産業が活発化し、新たな雇用や経済効果を生み出します。</li>
+            </ul>
+            <h3>デメリットと課題</h3>
+            <ul>
+                <li><strong>高コスト:</strong> 海上での工事は天候に左右され、陸上よりも高額な費用がかかります。特に浮体式はまだコストが高い状態です。</li>
+                <li><strong>環境への影響:</strong> 建設時の海底工事による騒音や振動、風車への鳥類の衝突、海洋生物の移動経路への影響などが懸念されています。</li>
+                <li><strong>送電網の整備:</strong> 発電所と陸上をつなぐ海底ケーブルや、既存の送電網を増強するためのインフラ整備に多額の投資と時間が必要です。</li>
+                <li><strong>漁業との調整:</strong> 漁業活動との競合を避けるための詳細なゾーニング（海域区分）や漁業関係者との合意形成が重要になります。</li>
+            </ul>
+        </div>
+    </details>
+
+    <h2 id="section-challenges">日本の課題と展望</h2>
+    <details>
+        <summary>日本の洋上風力発電の現状と課題</summary>
+        <div class="content">
+            <p>日本は、再生可能エネルギーの主力として洋上風力発電の導入を加速させています。しかし、いくつかの課題に直面しています。</p>
+            <h3>課題</h3>
+            <ul>
+                <li><strong>建設コストの高騰:</strong> 近年、世界的な資材価格の高騰や円安の影響で、事業採算性が悪化し、計画の見直しや撤退が相次いでいます。</li>
+                <li><strong>サプライチェーンの未整備:</strong> 風車部品の国内製造体制や、専門的なメンテナンス技術者がまだ十分に育っていません。</li>
+                <li><strong>複雑な手続き:</strong> 漁業関係者との調整や環境アセスメント（環境影響評価）など、事業開始までの手続きに長い時間がかかります。</li>
+            </ul>
+            <h3>展望</h3>
+            <p>これらの課題を克服するため、国は以下の取り組みを推進しています。</p>
+            <ul>
+                <li><strong>浮体式技術の開発支援:</strong> 日本の地理的特性を活かすため、浮体式技術の早期確立とコスト低減に向けた研究開発を支援しています。</li>
+                <li><strong>関連産業の育成:</strong> 国内のサプライチェーンを構築し、製造からメンテナンスまでを国内で完結させるための政策を進めています。</li>
+                <li><strong>入札制度の見直し:</strong> 建設コストの変動リスクを考慮した、より柔軟な入札制度の導入が検討されています。</li>
+            </ul>
+        </div>
+    </details>
+
+    <h2 id="section-muroran">室蘭市と洋上風力</h2>
+    <details>
+        <summary>なぜ室蘭市が洋上風力発電の拠点となるのか</summary>
+        <div class="content">
+            <p>室蘭市が**浮体式洋上風力発電の国内拠点**となることを目指している背景には、他の地域にはない独自の強みがあります。</p>
+            <h3>室蘭市の強み</h3>
+            <ul>
+                <li><strong>深い港湾水深を活用できるため:</strong> 室蘭港は水深が深く、巨大な浮体構造物や風車を陸上で組み立ててから、そのまま海上に運び出すことが可能です。これは、沖合での複雑な組立作業を大幅に減らすことができ、建設コストや期間の削減につながります。</li>
+                <li><strong>重工業で培った技術と人材があるため:</strong> かつて「鉄のまち」として栄えた歴史から、鉄鋼製品の製造や大型構造物の溶接・加工、メンテナンスを行う熟練した技術者が豊富に存在します。これらの技術とノウハウは、浮体式風車の製造・保守に直接活用できます。</li>
+                <li><strong>国策と連携したプロジェクトを推進しているため:</strong> 国が進める浮体式技術の実証事業の場として選定されており、国からの強力な後押しを受けています。これにより、研究開発やインフラ整備がスムーズに進み、拠点化に向けた動きが加速しています。</li>
+            </ul>
+
+            <h3>室蘭市の洋上風力発電への取り組みの歴史</h3>
+            <ul>
+                <li>
+                    **2010年代前半**: 重工業の衰退という課題に直面し、新たな産業の創出が模索され始めます。この頃から、室蘭の強みである「港湾」と「重工業技術」を活かせる洋上風力発電が注目され始めました。
+                </li>
+                <li>
+                    **2020年代**: 国が浮体式洋上風力の導入を加速する中、室蘭は北海道における「拠点港湾」としてのポテンシャルを高く評価されます。
+                </li>
+                <li>
+                    **2021年**: 室蘭港が国から**洋上風力発電設備の基地港湾**に指定されます。これを機に、関連企業の誘致やインフラ整備が本格的に動き出しました。
+                </li>
+                <li>
+                    **現在**: 製造・組立、メンテナンス、そして港からの積出までを一貫して行う体制の整備が進められており、具体的なプロジェクトも多数進行中です。
+                </li>
+            </ul>
+            <p>
+            これらの歴史的な経緯を経て、室蘭市は洋上風力発電の「部材製造・積出拠点」としての役割を担い、新たな産業の創出と地域経済の活性化を目指しています。
+            </p>
+        </div>
+    </details>
+
+    <h2 id="section-pdf-summary">日本における洋上風力発電への懸念</h2>
+    <details>
+        <summary>「風力発電の実態」PDFの要約</summary>
+        <div class="content">
+            <p>
+                「風力発電の実態」と題されたこのPDFは、風力発電が環境に優しいという一般的なイメージに反して、多くの問題点を抱えていることを指摘しています。
+            </p>
+            <h3>主な問題点</h3>
+            <ul>
+                <li>
+                    <strong>環境と健康への影響:</strong>
+                    巨大な風力発電機は、鳥類の衝突死や自然破壊を引き起こします。また、超低周波騒音による住民の健康被害も問題視されています。
+                </li>
+                <li>
+                    <strong>電力の不安定性:</strong>
+                    風力は気象条件に左右されるため、発電量が不安定で予測が難しいという根本的な問題があります。この不安定性は、陸上だけでなく洋上でも同様であると指摘しています。
+                </li>
+            </ul>
+            <h3>洋上風力発電への言及</h3>
+            <p>
+                洋上風力発電についても、陸上での問題が解決しないまま海に移行することへの警鐘を鳴らしています。海上や海中にも多くの生物が生息しているため、環境への影響は無視できません。さらに、洋上での建設・運営は危険を伴い、多額の費用がかかるにもかかわらず、発電量の変動という問題は解決されないため、「役に立たないものに資源と費用を費やすことは無駄」であると結論づけています。
+            </p>
+        </div>
+    </details>
+
+    <h2 id="section-mitsubishi">三菱と風力発電</h2>
+    <details>
+        <summary>三菱グループの風力発電への取り組み</summary>
+        <div class="content">
+            <p>三菱グループは、複数の企業がそれぞれの専門分野を活かし、風力発電事業を展開しています。特に<strong>三菱商事</strong>と<strong>三菱重工業</strong>が中心的な役割を担っています。</p>
+
+            <h3>三菱商事：事業開発と運営</h3>
+            <p>三菱商事は、洋上風力発電事業の**開発と運営**を主導しています。世界中のプロジェクトに参画し、事業ノウハウを蓄積してきました。</p>
+            <ul>
+                <li><strong>海外での実績:</strong> ヨーロッパの洋上風力発電事業に積極的に投資し、事業開発や運営の経験を培ってきました。</li>
+                <li><strong>国内事業:</strong> 日本国内でも、複数の大型洋上風力発電プロジェクトの推進を計画していましたが、最近の資材価格高騰や為替変動といった事業環境の変化を受け、一部事業からの撤退を表明しました。</li>
+                <li><strong>総合エネルギー企業との連携:</strong> オランダの総合エネルギー事業会社N.V. Enecoとの協業を通じて、再生可能エネルギー事業全体でのシナジーを追求しています。</li>
+            </ul>
+
+            <h3>三菱重工業：機器製造と技術開発</h3>
+            <p>三菱重工業は、風力発電機の<strong>製造やアフターサービス</strong>といった技術的な側面で貢献しています。</p>
+            <ul>
+                <li><strong>風力タービン事業:</strong> 陸上および洋上向けの風力タービン（風車）の開発、製造、そして保守サービスを提供しています。</li>
+                <li><strong>技術提携:</strong> デンマークのヴェスタス社と洋上風力タービン事業で提携し、世界的な競争力を高めようとしていました。ただし、その後、この提携は解消されています。</li>
+                <li><strong>発電機技術:</strong> 風力発電機の心臓部である発電機や増速機、関連する部品の開発にも力を入れてきました。</li>
+            </ul>
+        </div>
+    </details>
+
+    <h2 id="section-hydrogen">洋上風力と水素エネルギー</h2>
+    <details>
+        <summary>洋上風力発電と水素エネルギーの関係性</summary>
+        <div class="content">
+            <p>洋上風力発電は、風まかせという性質上、発電量が常に変動するという課題があります。この課題を解決し、エネルギーを安定的に供給する「蓄電」の役割を担うのが、**水素エネルギー**です。</p>
+            <h3>グリーン水素の製造</h3>
+            <p>
+            洋上風力発電で得られた電力を利用して、水を電気分解することで**水素（H₂）**を製造します。この製造プロセスでCO₂を排出しない水素を「**グリーン水素**」と呼び、究極のクリーンエネルギーとして世界的に注目されています。
+            </p>
+            <p class="note">
+                風が強く、余剰電力が発生する時間帯に水素を製造することで、電気を「水素」という形に変えて貯蔵し、必要な時に活用することが可能になります。
+            </p>
+            <h3>水素の多様な活用方法</h3>
+            <p>
+            製造されたグリーン水素は、様々な分野で活用され、社会全体の脱炭素化を加速させます。
+            </p>
+            <ul>
+                <li><strong>エネルギー貯蔵:</strong> 水素は長期間のエネルギー貯蔵が可能で、電力需要が少ない時に貯蔵し、多い時に利用することで電力系統を安定させます。</li>
+                <li><strong>モビリティ:</strong> 燃料電池車（FCV）や燃料電池バス、鉄道、船舶の燃料として利用されます。</li>
+                <li><strong>産業:</strong> 鉄鋼業など、高温を必要とする産業プロセスにおいて、石炭やガスに代わる燃料として使われます。</li>
+                <li><strong>発電:</strong> 水素燃料電池を使った発電システムで、電力需要が高まる時間帯に利用できます。</li>
+            </ul>
+            <p>洋上風力と水素エネルギーの連携は、再生可能エネルギーの弱点を補い、エネルギーの地産地消と脱炭素社会の両立を可能にする画期的な組み合わせです。</p>
+        </div>
+    </details>
+    
+    <h2 id="section-faq">よくある質問（FAQ）</h2>
+    <details>
+        <summary>Q1: 洋上風力発電はなぜ陸上より効率が良いのですか？</summary>
+        <div class="content">
+            <p>A1: 陸上と比べて、洋上は建物や地形による風の乱れが少なく、安定した強い風が吹くためです。これにより、風車が常に高い効率で回転し、多くの電力を生み出すことができます。</p>
+        </div>
+    </details>
+
+    <details>
+        <summary>Q2: 浮体式は着床式より高額なのはなぜですか？</summary>
+        <div class="content">
+            <p>A2: 浮体式は、巨大な浮体構造物や複雑な係留システムが必要であり、これらの製造や設置に高い技術とコストがかかります。また、まだ技術が確立されておらず、量産効果によるコスト削減が進んでいないことも要因です。</p>
+        </div>
+    </details>
+
+    <details>
+        <summary>Q3: 日本は洋上風力発電に適していますか？</summary>
+        <div class="content">
+            <p>A3: はい、**非常に高いポテンシャルを持っています**。四方を海に囲まれており、特に浮体式に適した深海域が広いため、理論上の発電可能量は膨大です。ただし、地震や台風、漁業との調整など、日本特有の課題を克服する必要があります。</p>
+        </div>
+    </details>
+
+    <div id="popupWindow" class="popup-window">
+        <button class="close-button" onclick="closePopup()">&times;</button>
+        <h4 id="popupTitle"></h4>
+        <p id="popupContent"></p>
+    </div>
+    <div id="overlay" class="overlay" onclick="closePopup()"></div>
+
+    <script>
+        const onePointMemos = [
+            '💡 洋上風力は陸上より風が安定！',
+            '💡 日本は**浮体式**に特に注目！',
+            '💡 着床式は水深が浅い海域向け！',
+            '💡 浮体式は深海域でも設置可能！',
+            '💡 風車は海底ケーブルで陸上と接続！',
+            '💡 洋上は騒音問題が少ない！',
+            '💡 建設コストの高さが課題！',
+            '💡 室蘭市は浮体式技術の拠点！',
+            '💡 2050年カーボンニュートラルの切り札！',
+            '💡 漁業との共存が重要！',
+            '💡 台風や地震への対策も必要！',
+            '💡 グリーン水素の製造にも期待！',
+            '💡 メンテナンスは専門技術が必要！',
+            '💡 日本のEEZは世界第6位の広さ！',
+            '💡 風力発電の風速は秒速3〜25m！',
+            '💡 建設にはクレーン船が必要！',
+            '💡 環境アセスメントに時間がかかる！',
+            '💡 国内サプライチェーンの構築が急務！',
+            '💡 洋上は大型風車を設置しやすい！',
+            '💡 送電網の増強も大きな課題！',
+            '💡 風力発電は風の力で羽根を回す！',
+            '💡 増速機が回転を加速させる！',
+            '💡 発電機が回転を電気に変える！',
+            '💡 ナセルに発電機が収められている！',
+            '💡 増速機は歯車で回転数を増幅！',
+            '💡 ブレードはゆっくり、発電機は高速！',
+            '💡 増速機で発電効率がアップ！',
+            '💡 増速機で発電機を小型化できる！',
+            '💡 増速機の歴史は平歯車から！',
+            '💡 現代は遊星歯車が主流！',
+            '💡 ダイレクトドライブ方式も開発中！',
+            '💡 増速機は風車の重要部品！',
+            '💡 平歯車は初期の風車で使用！',
+            '💡 遊星歯車は耐久性が高い！',
+            '💡 遊星歯車は力を分散させる！',
+            '💡 ブレードは複合材料が主流！',
+            '💡 タワーは鋼鉄製が一般的！',
+            '💡 ナセルはFRPや鋼板製！',
+            '💡 基礎はコンクリートや鋼鉄製！',
+            '💡 風力発電機は多くの素材で構成！',
+            '💡 ブレードにはFRPが使われる！',
+            '💡 GFRPはガラス繊維で強化！',
+            '💡 CFRPは炭素繊維で強化！',
+            '💡 CFRPはより軽量で高強度！',
+            '💡 FRPは軽さと強度の両立が強み！',
+            '💡 ガラス繊維はコストが安い！',
+            '💡 炭素繊維は非常に軽くて強い！',
+            '💡 大型ブレードに炭素繊維が不可欠！',
+            '💡 ハイブリッド設計でコストと性能を両立！',
+            '💡 初期ブレードは木材や鋼鉄製！',
+            '💡 初期ブレードは重さが課題だった！',
+            '💡 現代ブレードは揚力で回る！',
+            '💡 3枚羽根が効率的！',
+            '💡 ブレードのリサイクルが課題！',
+            '💡 風車のブレードは揚力で回転する！',
+            '💡 揚力は飛行機の翼と同じ原理！',
+            '💡 抗力は回転を妨げる空気抵抗！',
+            '💡 3枚羽根は安定性とコストのバランスが良い！',
+            '💡 3枚羽根は振動が少ない！',
+            '💡 風力発電の出力は風速の3乗に比例する！',
+            '💡 風速が2倍だと出力は8倍に！',
+            '💡 ベッツの法則で効率の限界は59.3%！',
+            '💡 実際の風車は効率35〜45%！',
+            '💡 風車は空気密度とブレードの面積で出力が決まる！'
+        ];
+
+        const terms = {
+            "CapacityFactor": {
+                title: "設備利用率",
+                description: "発電所の実際の発電量が、その発電所の最大出力に対してどれくらいの割合だったかを示す指標です。洋上風力は陸上よりもこの数値が高くなります。"
+            },
+            "ShallowWater": {
+                title: "遠浅の海",
+                description: "海岸から沖合にかけて、水深が徐々に浅くなっている海域のことです。着床式洋上風力発電に適しています。"
+            },
+            "DeepWater": {
+                title: "水深の深い海域",
+                description: "着床式では設置が難しい水深50m以上の海域のことです。日本ではこのタイプの海域が多いため、浮体式洋上風力発電が重要になります。"
+            },
+            "FloatingPlatform": {
+                title: "浮体構造物",
+                description: "浮体式洋上風力発電において、風車を海面に浮かせるための土台となる構造物のことです。セミサブ型、バージ型、スパー型など、いくつかの種類があります。"
+            }
+        };
+
+        function initializeTermPopups() {
+            document.querySelectorAll('.term-popup').forEach(element => {
+                element.removeEventListener('click', handleTermClick);
+                element.addEventListener('click', handleTermClick);
+            });
+        }
+
+        function handleTermClick() {
+            const termKey = this.dataset.term;
+            const termInfo = terms[termKey];
+
+            if (termInfo) {
+                popupTitle.textContent = termInfo.title;
+                popupContent.textContent = termInfo.description;
+                popupWindow.style.display = 'block';
+                overlay.style.display = 'block';
+            }
+        }
+
+        function closePopup() {
+            popupWindow.style.display = 'none';
+            overlay.style.display = 'none';
+        }
+
+        function openNav() {
+            document.getElementById("mySidenav").style.width = "250px";
+        }
+
+        function closeNav() {
+            document.getElementById("mySidenav").style.width = "0";
+        }
+
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const tickerWrap = document.getElementById('tickerWrap');
+            const shuffledMemos = shuffleArray([...onePointMemos]);
+            shuffledMemos.forEach(memo => {
+                const span = document.createElement('span');
+                span.className = 'ticker-item';
+                span.innerHTML = memo;
+                tickerWrap.appendChild(span);
+            });
+
+            const totalWidth = tickerWrap.scrollWidth;
+            const containerWidth = tickerWrap.parentElement.offsetWidth;
+            if (totalWidth > containerWidth) {
+                const animationDuration = totalWidth / 50;
+                tickerWrap.style.animationDuration = `${animationDuration}s`;
+            } else {
+                tickerWrap.style.animation = 'none';
+                tickerWrap.style.paddingLeft = '0';
+                tickerWrap.style.justifyContent = 'center';
+                tickerWrap.style.width = '100%';
+                tickerWrap.style.textAlign = 'center';
+            }
+
+            const detailsElements = document.querySelectorAll('details');
+            detailsElements.forEach(detail => {
+                detail.addEventListener('toggle', (event) => {
+                    if (detail.open) {
+                        detailsElements.forEach(otherDetail => {
+                            if (otherDetail !== detail && otherDetail.open) {
+                                otherDetail.open = false;
+                            }
+                        });
+                    }
+                });
+            });
+
+            initializeTermPopups();
+        });
+
+        document.querySelectorAll('.sidenav a').forEach(anchor => {
+            anchor.addEventListener('click', function() {
+                closeNav();
+            });
+        });
+    </script>
+</body>
+</html>
